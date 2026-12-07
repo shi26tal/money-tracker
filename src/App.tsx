@@ -1,11 +1,11 @@
 
-import LandingPage from "./pages/LandingPage"
+import AppRoutes from "./routes/AppRoutes"
 
 
 const App = () => {
   return (
     <>
-        <LandingPage />
+        <AppRoutes />
     </>
   )
 }

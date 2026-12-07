@@ -6,6 +6,8 @@ import {
   TrendingUp,
   CircleCheck,
 } from "lucide-react";
+import Button from "../components/Button";
+import Footer from "../components/Footer";
 
 const LandingPage = () => {
   return (
@@ -33,15 +35,13 @@ const LandingPage = () => {
                 Open monthly budget
               </button>
 
-              <button className="flex items-center gap-2 border border-border text-primary px-4 py-2.5 rounded-lg hover:bg-surface-low transition">
-                View expense tracker
-              </button>
+              <Button label="View expense tracker" variant="outline" />
             </div>
 
             {/* Statistics */}
             <div className="grid grid-cols-3 gap-4 pt-4 border-t border-border mt-4">
               <div>
-                <h3 className="text-xl font-display font-bold text-primary">
+                <h3 className="text-[20px] font-display font-bold text-primary">
                   30 sec
                 </h3>
                 <p className="text-xs text-text-secondary mt-1">
@@ -223,22 +223,7 @@ const LandingPage = () => {
         </section>
 
         {/* Footer */}
-        <footer className="bg-surface-low text-text-primary px-8 py-6">
-          <div className=" mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-            <div>
-              <p className="text-sm text-text-secondary/73">
-                LeafLedger · Personal Budget & Expense Workspace
-              </p>
-            </div>
-
-            <div className="text-xs text-text-secondary/73 flex gap-3">
-                <a href="">Dashboard</a>
-                <a href="">Transactions</a>
-                <a href="">Budget planner</a>
-                <a href="">Cashflow & savings</a>
-            </div>
-          </div>
-        </footer>
+        <Footer />
       </main>
     </>
   );

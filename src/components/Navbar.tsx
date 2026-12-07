@@ -1,6 +1,10 @@
+import { useNavigate } from "react-router-dom"
 import logo from "../assets/leaf.png"
+import Button from "./Button"
 
 const Navbar = () => {
+    const navigate = useNavigate()
+
   return (
     <nav className="bg-white flex flex-wrap justify-between p-3.5 px-4 md:px-8 border-b border-border items-center">
         {/* logo and text */}
@@ -17,8 +21,8 @@ const Navbar = () => {
         </div>
 
         <div className="flex gap-2">
-            <button className="py-2 px-3 md:px-4 text-xs md:text-sm border border-border rounded-lgg">Log in</button>
-            <button className="py-2 px-3 md:px-4 text-xs md:text-sm bg-primary text-white rounded-lg">Open dashboard</button>
+            <Button label="Log in" variant="outline" onClick={()=> navigate("/login")} />
+            <Button label="Open dashnoard" variant="primary" />
         </div>
 
 

@@ -32,33 +32,33 @@ const DashboardPage = () => {
               <span className="text-text-secondary text-xs">
                 Monthly income
               </span>
-              <span className="text-xl font-semibold ">$0.00</span>
+              <span className="text-xl font-semibold font-mono">$0.00</span>
             </div>
             <div className="flex flex-col p-4 gap-1 bg-surface-low rounded-xl">
               <span className="text-text-secondary text-xs">
                 Total expenses
               </span>
-              <span className="text-xl font-semibold ">$0.00</span>
+              <span className="text-xl font-semibold font-mono">$0.00</span>
             </div>
             <div className="flex flex-col p-4 gap-1 bg-surface-low rounded-xl">
               <span className="text-text-secondary text-xs">Saving pots</span>
-              <span className="text-xl font-semibold ">$0.00</span>
+              <span className="text-xl font-semibold font-mono">$0.00</span>
             </div>
           </div>
         </div>
 
         <div className="bg-white rounded-2xl border border-border p-12 flex flex-col items-center gap-4 justify-center">
-          <div>
+          <div className="bg-surface-low p-3 rounded-full">
             <Wallet color="#14532D" />
           </div>
           <div className="flex flex-col items-center">
-            <h3>Your December ledger is empty</h3>
-            <p>
+            <h3 className="font-display text-2xl">Your December ledger is empty</h3>
+            <p className="text-sm max-w-md text-center text-text-secondary/70">
               Start by logging your monthly income or first expense, or create
               your first budget category.
             </p>
           </div>
-          <div>
+          <div className="flex gap-2">
             <Button label="Log first transaction" variant="primary" />
             <Button label="Create a budget" variant="outline" />
           </div>

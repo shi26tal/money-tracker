@@ -10,7 +10,6 @@ const SignupForm = () => {
 
   return (
     <>
-      
       <div className="mb-5">
         <h1 className="text-xl font-semibold text-text-primary">
           Create your account

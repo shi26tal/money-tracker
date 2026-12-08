@@ -1,3 +1,5 @@
+import type { LucideIcon } from "lucide-react"
+
 export type ButtonProps = {
     label: string,
     variant: "primary" | "outline",
@@ -7,3 +9,14 @@ export type ButtonProps = {
 }
 
 export type ModeProp = "login" | "signup"
+
+export type TopbarProps = {
+    title: string,
+    subtitle: string
+}
+
+export type SidebarItemProps = {
+    label: string,
+    to: string,
+    icon: LucideIcon
+}

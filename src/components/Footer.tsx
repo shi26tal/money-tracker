@@ -11,10 +11,10 @@ const Footer = () => {
             </div>
 
             <div className="text-xs text-text-secondary/73 flex gap-3">
-                <a href="">Dashboard</a>
-                <a href="">Transactions</a>
-                <a href="">Budget planner</a>
-                <a href="">Cashflow & savings</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/dashboard/transitions">Transactions</a>
+                <a href="/dashboard/budget">Budget planner</a>
+                <a href="/dashboard/cashflow">Cashflow & savings</a>
             </div>
           </div>
         </footer>

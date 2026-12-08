@@ -69,6 +69,22 @@ const Sidebar = () => {
     </nav>
 
     {/* profile */}
+    <div className="mt-auto pt-5 border-t border-border/40">
+        <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-[#DCE5DA] flex items-center justify-center text-primary font-semibold">
+                <span>SP</span>
+            </div>
+
+            <div className="flex-1 min-w-0">
+                <p className="text-sm font-medium text-text-primary">
+                    New user
+                </p>
+                <p className="text-xs text-text-secondary truncate">
+                   Personal budget
+                </p>
+            </div>
+        </div>
+    </div>
 
   </aside>
   );

@@ -1,16 +1,51 @@
 
 import { useState } from "react"
+import {login} from "../services/authService"
 import { Eye, EyeOff } from "lucide-react"
 import Button from "./Button"
 import { useNavigate } from "react-router-dom"
 
 const LoginForm = () => {
+    const [formData,setFormData] = useState({
+        email: "",
+        password: ""
+    })
+    const[loading,setLoading] = useState(false)
+    const[error,setError] = useState("")
   const [showPassword, setShowPassword] = useState(false)
   const navigate = useNavigate()
 
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const {name,value} = e.target
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  }
+
+  const handleSubmit = async(e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+
+    setError("");
+    try {
+        setLoading(true)
+        await login({
+            email: formData.email,
+            password: formData.password
+        })
+        navigate("/dashboard")
+    } catch (error) {
+        console.error(error)
+        setError("Invalid credentials")
+    }finally{
+        setLoading(false)
+    }
+
+  }
+
   return (
     <>
-     
       <div className="mb-5">
         <h1 className="text-xl font-semibold text-text-primary">
           Welcome back
@@ -22,7 +57,7 @@ const LoginForm = () => {
       </div>
 
       {/* Form */}
-      <form className="flex flex-col gap-4">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
 
         <div className="flex flex-col gap-1.5">
           <label className="text-xs font-medium text-text-primary">
@@ -31,6 +66,10 @@ const LoginForm = () => {
 
           <input
             type="email"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+            required
             placeholder="alex@example.com"
             className="w-full border border-border rounded-lg px-3 py-2.5 text-sm outline-none focus:border-primary"
           />
@@ -44,6 +83,10 @@ const LoginForm = () => {
           <div className="relative">
             <input
               type={showPassword ? "text" : "password"}
+              name="password"
+              value={formData.password}
+              onChange={handleChange}
+              required
               placeholder="Enter your password"
               className="w-full border border-border rounded-lg px-3 py-2.5 pr-10 text-sm outline-none focus:border-primary"
             />
@@ -65,7 +108,9 @@ const LoginForm = () => {
           </button>
         </div> */}
 
-        <Button type="submit" variant="primary" label="Log in" className="w-full" onClick={()=> navigate("/dashboard")} />
+        {error && <p className="text-sm text-error">{error}</p>}
+
+        <Button type="submit" variant="primary" label={loading ? "Logging in..." : "Log in"} className="w-full" disabled={loading} />
 
       </form>
     </>

@@ -1,12 +1,59 @@
-
-import { useState } from "react"
-import { Eye, EyeOff } from "lucide-react"
-import Button from "./Button"
-import { useNavigate } from "react-router-dom"
+import { useState } from "react";
+import { signup } from "../services/authService";
+import { Eye, EyeOff } from "lucide-react";
+import Button from "./Button";
+import { useNavigate } from "react-router-dom";
 
 const SignupForm = () => {
-  const [showPassword, setShowPassword] = useState(false)
-  const navigate = useNavigate()
+  // Stores all four input values
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+  });
+  //   Tracks whether Firebase is processing signup
+  const [loading, setLoading] = useState(false);
+  //   Displays validation or Firebase errors
+  const [error, setError] = useState("");
+
+  const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setError("");
+
+    if (formData.password !== formData.confirmPassword) {
+      setError("Password do not match");
+      return;
+    }
+    try {
+      setLoading(true);
+
+      await signup({
+        name: formData.name,
+        email: formData.email,
+        password: formData.password,
+      });
+
+      navigate("/dashboard");
+    } catch (error) {
+      console.error(error);
+      setError("Something went wrong. PLease try again");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <>
@@ -21,8 +68,7 @@ const SignupForm = () => {
       </div>
 
       {/* Form */}
-      <form className="flex flex-col gap-4">
-
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">
           <label className="text-xs font-medium text-text-primary">
             Full name
@@ -30,6 +76,9 @@ const SignupForm = () => {
 
           <input
             type="text"
+            name="name"
+            value={formData.name}
+            onChange={handleChange}
             placeholder="Alex Morgan"
             className="w-full border border-border rounded-lg px-3 py-2.5 text-sm outline-none focus:border-primary"
           />
@@ -42,6 +91,9 @@ const SignupForm = () => {
 
           <input
             type="email"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
             placeholder="alex@example.com"
             className="w-full border border-border rounded-lg px-3 py-2.5 text-sm outline-none focus:border-primary"
           />
@@ -55,6 +107,9 @@ const SignupForm = () => {
           <div className="relative">
             <input
               type={showPassword ? "text" : "password"}
+              name="password"
+              value={formData.password}
+              onChange={handleChange}
               placeholder="Enter your password"
               className="w-full border border-border rounded-lg px-3 py-2.5 pr-10 text-sm outline-none focus:border-primary"
             />
@@ -77,16 +132,25 @@ const SignupForm = () => {
 
           <input
             type="password"
+            name="confirmPassword"
+            value={formData.confirmPassword}
+            onChange={handleChange}
             placeholder="Confirm your password"
             className="w-full border border-border rounded-lg px-3 py-2.5 text-sm outline-none focus:border-primary"
           />
         </div>
+        {error && <p className="text-sm text-error">{error}</p>}
 
-        <Button label="Create Account" variant="primary" type="submit" className="w-full" onClick={()=> navigate("/dashboard")} />
-
+        <Button
+          label={loading ? "Creating account..." : "Create Account"}
+          variant="primary"
+          type="submit"
+          className="w-full"
+          disabled={loading}
+        />
       </form>
     </>
-  )
-}
+  );
+};
 
-export default SignupForm
+export default SignupForm;

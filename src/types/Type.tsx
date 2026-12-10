@@ -4,6 +4,7 @@ export type ButtonProps = {
     label: string,
     variant: "primary" | "outline",
     className?: string,
+    disabled?: boolean,
     type?: "button" | "submit" ,
     onClick?: ()=> void
 }

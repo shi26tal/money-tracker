@@ -7,6 +7,7 @@ import TransactionsPage from "../pages/TransactionsPage"
 import BudgetPage from "../pages/BudgetPage"
 import CashflowPage from "../pages/CashflowPage"
 import RecurringBillsPage from "../pages/RecurringBillsPage"
+import ProtectedRoute from "./ProtectedROute"
 
 
 
@@ -16,13 +17,16 @@ const AppRoutes = () => {
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<LoginPage />} />
 
-        <Route path="/dashboard" element={<DashboardLayout />}>
-            <Route index element={<DashboardPage />}></Route>
-            <Route path="transactions" element={<TransactionsPage />} />
-            <Route path="budget" element={<BudgetPage />} />
-            <Route path="cashflow" element={<CashflowPage />} />
-            <Route path="recurring-bills" element={<RecurringBillsPage />} />
+        <Route element={<ProtectedRoute />}>
+            <Route path="/dashboard" element={<DashboardLayout />}>
+                <Route index element={<DashboardPage />}></Route>
+                <Route path="transactions" element={<TransactionsPage />} />
+                <Route path="budget" element={<BudgetPage />} />
+                <Route path="cashflow" element={<CashflowPage />} />
+                <Route path="recurring-bills" element={<RecurringBillsPage />} />
+            </Route>
         </Route>
+        
     </Routes>
   )
 }

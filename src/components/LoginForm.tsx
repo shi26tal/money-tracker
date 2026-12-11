@@ -1,48 +1,46 @@
-
-import { useState } from "react"
-import {login} from "../services/authService"
-import { Eye, EyeOff } from "lucide-react"
-import Button from "./Button"
-import { useNavigate } from "react-router-dom"
+import { useState } from "react";
+import { login } from "../services/authService";
+import { Eye, EyeOff } from "lucide-react";
+import Button from "./Button";
+import { useNavigate } from "react-router-dom";
 
 const LoginForm = () => {
-    const [formData,setFormData] = useState({
-        email: "",
-        password: ""
-    })
-    const[loading,setLoading] = useState(false)
-    const[error,setError] = useState("")
-  const [showPassword, setShowPassword] = useState(false)
-  const navigate = useNavigate()
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  });
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const {name,value} = e.target
+    const { name, value } = e.target;
 
     setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
-  }
+  };
 
-  const handleSubmit = async(e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
 
     setError("");
     try {
-        setLoading(true)
-        await login({
-            email: formData.email,
-            password: formData.password
-        })
-        navigate("/dashboard")
+      setLoading(true);
+      await login({
+        email: formData.email,
+        password: formData.password,
+      });
+      navigate("/dashboard");
     } catch (error) {
-        console.error(error)
-        setError("Invalid credentials")
-    }finally{
-        setLoading(false)
+      console.error(error);
+      setError("Invalid credentials");
+    } finally {
+      setLoading(false);
     }
-
-  }
+  };
 
   return (
     <>
@@ -58,7 +56,6 @@ const LoginForm = () => {
 
       {/* Form */}
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-
         <div className="flex flex-col gap-1.5">
           <label className="text-xs font-medium text-text-primary">
             Email address
@@ -110,11 +107,16 @@ const LoginForm = () => {
 
         {error && <p className="text-sm text-error">{error}</p>}
 
-        <Button type="submit" variant="primary" label={loading ? "Logging in..." : "Log in"} className="w-full" disabled={loading} />
-
+        <Button
+          type="submit"
+          variant="primary"
+          label={loading ? "Logging in..." : "Log in"}
+          className="w-full"
+          disabled={loading}
+        />
       </form>
     </>
-  )
-}
+  );
+};
 
-export default LoginForm
+export default LoginForm;

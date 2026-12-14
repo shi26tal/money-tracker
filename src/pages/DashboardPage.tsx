@@ -1,8 +1,16 @@
 import Button from "../components/Button";
 import Topbar from "../components/dashboard/Topbar";
 import { Wallet } from "lucide-react";
+// import { useAuth } from "../context/AuthContext";
+import { useOutletContext } from "react-router-dom";
 
 const DashboardPage = () => {
+  // const { userProfile } = useAuth();
+  const { onAddTransaction } = useOutletContext<{
+    onAddTransaction: () => void;
+  }>();
+
+  // console.log(userProfile);
   return (
     <>
       <Topbar
@@ -52,14 +60,20 @@ const DashboardPage = () => {
             <Wallet color="#14532D" />
           </div>
           <div className="flex flex-col items-center">
-            <h3 className="font-display text-2xl">Your December ledger is empty</h3>
+            <h3 className="font-display text-2xl">
+              Your December ledger is empty
+            </h3>
             <p className="text-sm max-w-md text-center text-text-secondary/70">
               Start by logging your monthly income or first expense, or create
               your first budget category.
             </p>
           </div>
           <div className="flex gap-2">
-            <Button label="Log first transaction" variant="primary" />
+            <Button
+              label="Log first transaction"
+              variant="primary"
+              onClick={onAddTransaction}
+            />
             <Button label="Create a budget" variant="outline" />
           </div>
         </div>

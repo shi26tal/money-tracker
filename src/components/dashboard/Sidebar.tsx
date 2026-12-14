@@ -9,9 +9,22 @@ import {
 } from "lucide-react";
 import SidebarItem from "./SidebarItem";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 
-const Sidebar = () => {
+type SidebarProps = {
+  onAddTransaction: ()=> void
+}
+
+const Sidebar = ({onAddTransaction}: SidebarProps) => {
     const navigate = useNavigate()
+
+    const {userProfile, user} = useAuth();
+
+    const displayName = userProfile?.name || user?.displayName || "User"
+    // userProfile comes from firestore throeugh authcontext
+    // using optional chaining cause if empty bhayo bhaney error aauxa
+    // || user?.displayName this is fallback - This gets the display name from Firebase Authentication.
+    // || "User" final fallback - If neither Firestore nor Firebase Authentication provides a name, it displays: User
   const navigationItems = [
     {
       label: "Dashboard",
@@ -51,7 +64,7 @@ const Sidebar = () => {
     </div>
 
     {/* Add Transaction */}
-    <button className="flex items-center justify-center gap-2 bg-primary text-white rounded-lg py-3 mb-7 hover:bg-primary-container transition">
+    <button onClick={onAddTransaction} className="flex items-center justify-center gap-2 bg-primary text-white rounded-lg py-3 mb-7 hover:bg-primary-container transition">
       <Plus size={18} />
       <span className="text-sm font-medium">Add transaction</span>
     </button>
@@ -72,15 +85,15 @@ const Sidebar = () => {
     <div className="mt-auto pt-5 border-t border-border/40">
         <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-[#DCE5DA] flex items-center justify-center text-primary font-semibold">
-                <span>SP</span>
+                {displayName.charAt(0).toUpperCase()}
             </div>
 
             <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium text-text-primary">
-                    New user
+                   {displayName}
                 </p>
                 <p className="text-xs text-text-secondary truncate">
-                   Personal budget
+                   {user?.email}
                 </p>
             </div>
         </div>

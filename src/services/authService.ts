@@ -5,7 +5,7 @@ import {
   signOut,
 } from "firebase/auth";
 import { auth } from "../firebase";
-import { createUserProfile } from "./userService";
+import { createUserProfile, getUserProfile } from "./userService";
 
 type SignupProps = {
   name: string;
@@ -47,7 +47,21 @@ export const login = async ({email, password}: LoginProps) => {
     password,
   );
 
-  return userCredential.user;
+  const user = userCredential.user;
+
+  try {
+    const profile = await getUserProfile(user.uid);
+
+    if(!profile){
+      throw new Error("no user profile found. Please sign up again")
+    }
+    return user
+  } catch (error) {
+    if(auth.currentUser?.uid === user.uid){
+      await signOut(auth)
+    }
+    throw error
+  }
 };
 
 // logout

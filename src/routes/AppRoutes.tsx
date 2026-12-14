@@ -7,7 +7,7 @@ import TransactionsPage from "../pages/TransactionsPage"
 import BudgetPage from "../pages/BudgetPage"
 import CashflowPage from "../pages/CashflowPage"
 import RecurringBillsPage from "../pages/RecurringBillsPage"
-import ProtectedRoute from "./ProtectedROute"
+import ProtectedRoute from "./ProtectedRoute"
 
 
 

@@ -1,8 +1,49 @@
-import Button from "../components/Button";
+import { useEffect, useState } from "react";
+import { useAuth } from "../context/AuthContext";
+import { getUserTransactions } from "../services/transactionService";
+import type { Transaction } from "../types/transctionType";
 import Topbar from "../components/dashboard/Topbar";
-import { ScrollText } from "lucide-react";
+import { useOutletContext } from "react-router-dom";
+import EmptyTransaction from "../components/transactions/EmptyTransaction";
+import TransactionTable from "../components/transactions/TransactionTable";
 
 const TransactionsPage = () => {
+  const { onAddTransaction } = useOutletContext<{
+    onAddTransaction: () => void;
+  }>();
+
+  // authLoading tells us whether Firebase is still checking the login session.
+  const { user, loading: authLoading } = useAuth();
+  const [transactions, setTransactions] = useState<Transaction[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Firebase may initially return user = null while checking whether someone is logged in. We don't want to mistake that temporary state for a logged-out user.
+    if (authLoading) return;
+
+    const fetchTransactions = async () => {
+      if (!user) {
+        setTransactions([]);
+        setLoading(false);
+        return;
+      }
+
+      try {
+        setLoading(true);
+
+        // get datas
+        const data = await getUserTransactions(user.uid);
+        setTransactions(data);
+      } catch (error) {
+        console.error("Error fetching transactions:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchTransactions();
+  }, [user, authLoading]);
+
   return (
     <>
       <Topbar
@@ -38,24 +79,13 @@ const TransactionsPage = () => {
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl border border-border p-12 flex flex-col items-center gap-4 justify-center">
-          <div className="bg-surface-low p-3 rounded-full">
-            <ScrollText color="#14532D" />
-          </div>
-          <div className="flex flex-col items-center">
-            <h3 className="font-display text-2xl">
-             No transactions yet
-            </h3>
-            <p className="text-sm max-w-md text-center text-text-secondary/70">
-              Every paycheck or purchase you add will appear here with search,
-sorting, and category filters.
-            </p>
-          </div>
-          <div className="flex gap-2">
-            <Button label="Add first transaction" variant="primary" />
-           
-          </div>
-        </div>
+        {loading ? (
+          <p className="text-center py-12">Loading transactions...</p>
+        ) : transactions.length === 0 ? (
+          <EmptyTransaction onAddTransaction={onAddTransaction} />
+        ) : (
+          <TransactionTable transactions={transactions} />
+        )}
       </section>
     </>
   );

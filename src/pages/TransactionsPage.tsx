@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
-import { getUserTransactions } from "../services/transactionService";
+import { getUserTransactions , deleteTransaction } from "../services/transactionService";
 import type { Transaction } from "../types/transctionType";
 import Topbar from "../components/dashboard/Topbar";
 import { useOutletContext } from "react-router-dom";
@@ -8,8 +8,9 @@ import EmptyTransaction from "../components/transactions/EmptyTransaction";
 import TransactionTable from "../components/transactions/TransactionTable";
 
 const TransactionsPage = () => {
-  const { onAddTransaction } = useOutletContext<{
+  const { onAddTransaction, refreshTransactions } = useOutletContext<{
     onAddTransaction: () => void;
+    refreshTransactions: number
   }>();
 
   // authLoading tells us whether Firebase is still checking the login session.
@@ -45,7 +46,26 @@ const TransactionsPage = () => {
     };
 
     fetchTransactions();
-  }, [user, authLoading]);
+  }, [user, authLoading,refreshTransactions]);
+
+  const handleDeleteTransaction = async (transactionId: string) => {
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this transaction?"
+    )
+
+    if(!confirmed) return
+
+    try {
+      await deleteTransaction(transactionId);
+
+      setTransactions((prev) => 
+        prev.filter((transaction)=> transaction.id !== transactionId)
+      )
+    } catch (error) {
+      console.error("Error deleting transaction:", error)
+      alert("Failed to delete transaction. Please try again")
+    }
+  }
 
   return (
     <>
@@ -53,8 +73,8 @@ const TransactionsPage = () => {
         title="Expense & income tracker"
         subtitle="0 entries recorded for December"
       />
-      <section className="p-8">
-        <div className="grid grid-cols-3 gap-6 mb-6">
+      <section className="p-4 sm:p-6 lg:p-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 lg:gap-6 mb-6">
           <div className="p-6 rounded-2xl border border-border bg-white">
             <p className="text-xs text-text-secondary/70 mb-1">
               Total income received
@@ -87,7 +107,7 @@ const TransactionsPage = () => {
         ) : transactions.length === 0 ? (
           <EmptyTransaction onAddTransaction={onAddTransaction} />
         ) : (
-          <TransactionTable transactions={transactions} />
+          <TransactionTable transactions={transactions} onDelete={handleDeleteTransaction} />
         )}
       </section>
     </>

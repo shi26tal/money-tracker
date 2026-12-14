@@ -1,4 +1,4 @@
-import { collection,addDoc,serverTimestamp,getDocs,query,where} from "firebase/firestore"
+import { collection,addDoc,serverTimestamp,getDocs,query,where, doc, deleteDoc} from "firebase/firestore"
 import { db } from "../firebase"
 import type { CreateTransactionInput,Transaction } from "../types/transctionType"
 
@@ -33,4 +33,10 @@ export const getUserTransactions = async(
         id: document.id,
         ...document.data()
     })) as Transaction[]
+}
+
+export const deleteTransaction = async (transactionId: string) => {
+    const transaction = doc(db,"transactions",transactionId)
+
+    await deleteDoc(transaction)
 }

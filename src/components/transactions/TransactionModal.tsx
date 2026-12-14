@@ -2,9 +2,10 @@ import TransactionForm from "./TransactionForm";
 
 type TransactionModalProps = {
   onClose: () => void;
+  onSuccess: ()=> void
 };
 
-const TransactionModal = ({ onClose }: TransactionModalProps) => {
+const TransactionModal = ({ onClose,onSuccess }: TransactionModalProps) => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
       <div
@@ -22,7 +23,10 @@ const TransactionModal = ({ onClose }: TransactionModalProps) => {
           ✕
         </button>
 
-        <TransactionForm onSuccess={onClose} />
+        <TransactionForm onSuccess={()=> {
+            onSuccess()
+            onClose()
+        }} />
       </div>
     </div>
   );

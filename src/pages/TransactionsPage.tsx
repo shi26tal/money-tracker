@@ -21,12 +21,15 @@ const TransactionsPage = () => {
     // Firebase may initially return user = null while checking whether someone is logged in. We don't want to mistake that temporary state for a logged-out user.
     if (authLoading) return;
 
+    console.log("Auth loading:", authLoading);
+
     const fetchTransactions = async () => {
       if (!user) {
         setTransactions([]);
         setLoading(false);
         return;
       }
+      console.log("Logged-in UID:", user?.uid);
 
       try {
         setLoading(true);

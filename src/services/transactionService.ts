@@ -18,7 +18,7 @@ export const createTransaction = async(
 export const getUserTransactions = async(
     userId: string
 ): Promise<Transaction[]> => {
-    const transaction = collection(db, "tranactions");
+    const transaction = collection(db, "transactions");
     // query lagayera filter garxa that return only document where the userId feild equals this loggedin user id
     // where (field,comparison,value)
     const transactionQuery = query(

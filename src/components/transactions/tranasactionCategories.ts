@@ -1,11 +1,14 @@
 export const expenseCategories = [
-  "Food",
+  "Housing & Utilities",
+  "Groceries",
+  "Dining & Coffee",
   "Transport",
+  "Travel & Weekend",
   "Shopping",
-  "Bills & utilities",
   "Entertainment",
   "Healthcare",
   "Education",
+  "Subscriptions",
   "Other",
 ];
 

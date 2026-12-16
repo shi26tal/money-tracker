@@ -11,7 +11,7 @@ const TransactionTable = ({
   onDelete,
 }: TransactionTableProps) => {
   return (
-    <div className="bg-white rounded-b-2xl border border-border w-full overflow-hidden">
+    <div className="bg-white rounded-b-2xl border-x border-b border-border w-full overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full min-w-225 text-left">
           <thead className="bg-[#EBEFED] border-b text-text-secondary border-border">

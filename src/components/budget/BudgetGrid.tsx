@@ -4,78 +4,77 @@ import {
   ShoppingBasket,
   Coffee,
   Car,
-  ShoppingBag,
-  HeartPulse,
-  Monitor,
   Plane,
+  ShoppingBag,
+  Clapperboard,
+  HeartPulse,
+  GraduationCap,
+  Monitor,
+  Tag,
 } from "lucide-react";
 
 import BudgetCard from "./BudgetCard";
+import type { Budget } from "../../services/budgetService";
 
-const budgetCategories = [
-  {
-    id: 1,
-    category: "Housing & Utilities",
-    icon: <House size={20} />,
-    spent: 18000,
-    limit: 25000,
-  },
-  {
-    id: 2,
-    category: "Groceries",
-    icon: <ShoppingBasket size={20} />,
-    spent: 8500,
-    limit: 12000,
-  },
-  {
-    id: 3,
-    category: "Dining & Coffee",
-    icon: <Coffee size={20} />,
-    spent: 4500,
-    limit: 6000,
-  },
-  {
-    id: 4,
-    category: "Transport & Fuel",
-    icon: <Car size={20} />,
-    spent: 3000,
-    limit: 5000,
-  },
-  {
-    id: 5,
-    category: "Shopping & Home",
-    icon: <ShoppingBag size={20} />,
-    spent: 7000,
-    limit: 8000,
-  },
-  {
-    id: 6,
-    category: "Health & Wellness",
-    icon: <HeartPulse size={20} />,
-    spent: 1500,
-    limit: 4000,
-  },
-  {
-    id: 7,
-    category: "Subscriptions",
-    icon: <Monitor size={20} />,
-    spent: 1200,
-    limit: 2000,
-  },
-  {
-    id: 8,
-    category: "Travel & Weekend",
-    icon: <Plane size={20} />,
-    spent: 2500,
-    limit: 5000,
-  },
-];
+type BudgetGridProps = {
+  budgets: Budget[];
+  getCategorySpending: (category: string) => number
+  onAdjust: (budgetId: string) => void
+  onDelete: (budgetId: string)=> void
+};
 
-const BudgetGrid = () => {
+const getCategoryIcon = (category: string) => {
+  switch (category.trim().toLowerCase()) {
+    case "housing & utilities":
+      return <House size={20} />;
+
+    case "groceries":
+      return <ShoppingBasket size={20} />;
+
+    case "dining & coffee":
+      return <Coffee size={20} />;
+
+    case "transport":
+      return <Car size={20} />;
+
+    case "travel & weekend":
+      return <Plane size={20} />;
+
+    case "shopping":
+      return <ShoppingBag size={20} />;
+
+    case "entertainment":
+      return <Clapperboard size={20} />;
+
+    case "healthcare":
+      return <HeartPulse size={20} />;
+
+    case "education":
+      return <GraduationCap size={20} />;
+
+    case "subscriptions":
+      return <Monitor size={20} />;
+
+    case "other":
+    default:
+      return <Tag size={20} />;
+  }
+};
+
+const BudgetGrid = ({ budgets,getCategorySpending,onAdjust ,onDelete}: BudgetGridProps) => {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-      {budgetCategories.map((budget) => (
-        <BudgetCard key={budget.id} {...budget} />
+      {budgets.map((budget) => (
+        <BudgetCard
+          key={budget.id}
+          id={budget.id}
+          category={budget.category}
+          icon={getCategoryIcon(budget.category)}
+          spent={getCategorySpending(budget.category)}
+          limit={budget.limit}
+          onAdjust={onAdjust}
+          onDelete={onDelete}
+        />
       ))}
     </div>
   );

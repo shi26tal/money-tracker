@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { createTransaction } from "../../services/transactionService";
 import type {
@@ -7,6 +7,7 @@ import type {
 } from "../../types/transctionType";
 import { expenseCategories, incomeCategories } from "./tranasactionCategories";
 import Button from "../Button";
+import { getUserCustomCategories, type CustomCategory } from "../../services/categoryService";
 
 type TransactionFormProps = {
   onSuccess: () => void;
@@ -14,8 +15,18 @@ type TransactionFormProps = {
 
 const TransactionForm = ({ onSuccess }: TransactionFormProps) => {
   const [type, setType] = useState<TransactionType>("expense");
-  const categories = type === "expense" ? expenseCategories : incomeCategories;
+  
+  // Store custom categories fetched from Firestore.
+  const [customCategories, setCustomCategories] = useState<
+    CustomCategory[]
+  >([]);
+
+  // Display custom categories only for expenses.
+  const categories = type === "expense" ? [...expenseCategories,...customCategories.map((item)=> item.name)] : incomeCategories
+
+
   const [category, setCategory] = useState(categories[0]);
+  
   const [title, setTitle] = useState("");
   const [amount, setAmount] = useState("");
   const [date, setDate] = useState(new Date().toISOString().split("T")[0]);
@@ -24,6 +35,22 @@ const TransactionForm = ({ onSuccess }: TransactionFormProps) => {
   const [loading, setLoading] = useState(false);
 
   const { user } = useAuth();
+
+  useEffect(()=>{
+    const fetchCustomCategories = async()=> {
+      if (!user) return
+
+      try {
+        const categories = await getUserCustomCategories(user.uid,"expense")
+
+        setCustomCategories(categories)
+      } catch (error) {
+        console.error("Error fetching custom categories", error)
+      }
+    }
+
+    fetchCustomCategories()
+  },[user])
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();

@@ -9,15 +9,28 @@ const formatCurrency = (amount: number) =>
   }).format(amount);
 
 const BudgetCard = ({
+    id,
   category,
   icon,
   spent,
   limit,
+  onAdjust,
+  onDelete
 }: BudgetCardProps) => {
   const percentage =
     limit > 0 ? (spent / limit) * 100 : 0;
 
   const remaining = limit - spent;
+
+  const handleDelete = () => {
+    const confirmed = window.confirm(
+      `Are you sure you want to delete the ${category} budget?`,
+    );
+
+    if (confirmed) {
+      onDelete(id);
+    }
+  };
 
   return (
     <div className="bg-white border border-border rounded-2xl p-6">
@@ -58,11 +71,11 @@ const BudgetCard = ({
         </p>
 
         <div className="flex items-center gap-3 text-sm">
-          <button className="text-primary font-medium hover:underline">
+          <button onClick={()=> onAdjust(id)} className="text-primary font-medium hover:underline">
             Adjust
           </button>
 
-          <button className="text-red-600 hover:underline">
+          <button onClick={handleDelete} className="text-red-600 hover:underline">
             Delete
           </button>
         </div>

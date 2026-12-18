@@ -1,4 +1,5 @@
 import type { BudgetSummaryProps } from "../../types/budgetType";
+import Button from "../Button";
 
 const formatCurrency = (amount: number) =>
   new Intl.NumberFormat("en-NP", {
@@ -11,6 +12,7 @@ const BudgetSummary = ({
   monthlyIncome,
   allocatedAmount,
   unallocatedAmount,
+  onAddBudget,
 }: BudgetSummaryProps) => {
   const allocationPercentage =
     monthlyIncome > 0
@@ -19,7 +21,7 @@ const BudgetSummary = ({
 
   return (
     <div className="bg-white rounded-2xl border border-border p-6">
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-8">
         <div>
           <p className="text-sm text-text-secondary">
             Expected monthly income
@@ -35,6 +37,7 @@ const BudgetSummary = ({
           </p>
           <h2 className="text-2xl font-semibold text-primary mt-1">
             {formatCurrency(allocatedAmount)}
+            {monthlyIncome > 0 && `(${Math.round(allocationPercentage)}%)`}
           </h2>
         </div>
 
@@ -45,6 +48,14 @@ const BudgetSummary = ({
           <h2 className="text-2xl font-semibold text-secondary mt-1">
             {formatCurrency(unallocatedAmount)}
           </h2>
+        </div>
+
+        <div className="flex xl:justify-end">
+          <Button
+            label="Add budget"
+            variant="primary"
+            onClick={onAddBudget}
+          />
         </div>
       </div>
 

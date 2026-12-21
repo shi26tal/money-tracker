@@ -10,6 +10,7 @@ import { useOutletContext } from "react-router-dom";
 import EmptyTransaction from "../components/transactions/EmptyTransaction";
 import TransactionTable from "../components/transactions/TransactionTable";
 import { Search } from "lucide-react";
+import { useMonth } from "../context/MonthContext";
 
 const TransactionsPage = () => {
   const { onAddTransaction, refreshTransactions } = useOutletContext<{
@@ -26,6 +27,8 @@ const TransactionsPage = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [filterType, setFilterType] = useState("all");
   const [sortOrder, setSortOrder] = useState("latest");
+
+  const { selectedMonth, monthLabel } = useMonth();
 
   useEffect(() => {
     // Firebase may initially return user = null while checking whether someone is logged in. We don't want to mistake that temporary state for a logged-out user.
@@ -57,6 +60,23 @@ const TransactionsPage = () => {
     fetchTransactions();
   }, [user, authLoading, refreshTransactions]);
 
+  // Get transactions belonging to the selected month
+  const monthlyTransactions = useMemo(() => {
+    const year = selectedMonth.getFullYear();
+    const month = selectedMonth.getMonth();
+
+    const startOfMonth = new Date(year, month, 1).getTime();
+    const startOfNextMonth = new Date(year, month + 1, 1).getTime();
+
+    return transactions.filter((transaction) => {
+      const transactionDate = transaction.date.toMillis();
+
+      return (
+        transactionDate >= startOfMonth && transactionDate < startOfNextMonth
+      );
+    });
+  }, [transactions, selectedMonth]);
+
   const handleDeleteTransaction = async (transactionId: string) => {
     const confirmed = window.confirm(
       "Are you sure you want to delete this transaction?",
@@ -80,7 +100,7 @@ const TransactionsPage = () => {
   const filteredTransactions = useMemo(() => {
     const search = searchTerm.toLowerCase().trim();
 
-    return transactions
+    return monthlyTransactions
       .filter((transaction) => {
         const matchesSearch =
           transaction.merchant.toLowerCase().includes(search) ||
@@ -109,13 +129,13 @@ const TransactionsPage = () => {
             return dateB - dateA;
         }
       });
-  }, [transactions, searchTerm, filterType, sortOrder]);
+  }, [monthlyTransactions, searchTerm, filterType, sortOrder]);
 
-  const totalIncome = transactions
+  const totalIncome = monthlyTransactions
     .filter((transaction) => transaction.type === "income")
     .reduce((total, transaction) => total + transaction.amount, 0);
 
-  const totalExpenses = transactions
+  const totalExpenses = monthlyTransactions
     .filter((transaction) => transaction.type === "expense")
     .reduce((total, transaction) => total + transaction.amount, 0);
 
@@ -132,7 +152,7 @@ const TransactionsPage = () => {
     <>
       <Topbar
         title="Expense & income tracker"
-        subtitle="0 entries recorded for December"
+        subtitle={`${monthlyTransactions.length} entries recored for ${monthLabel}`}
       />
       <section className="p-4 sm:p-6 lg:p-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 lg:gap-6 mb-6">
@@ -226,7 +246,7 @@ const TransactionsPage = () => {
 
         {loading ? (
           <p className="text-center py-12">Loading transactions...</p>
-        ) : transactions.length === 0 ? (
+        ) : monthlyTransactions.length === 0 ? (
           <EmptyTransaction onAddTransaction={onAddTransaction} />
         ) : (
           <TransactionTable
